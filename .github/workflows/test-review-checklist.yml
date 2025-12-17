@@ -20,3 +20,8 @@ jobs:
         run: |
           echo "commenter=${{ github.event.comment.user.login }}"
           echo "github.event.comment.author_association=${{ github.event.comment.author_association }}"
+
+      - name: Dump event payload
+        run: |
+          echo "EVENT:"
+          echo "$"
