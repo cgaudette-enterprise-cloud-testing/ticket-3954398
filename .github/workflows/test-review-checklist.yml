@@ -1,0 +1,22 @@
+name: 'API issue example'
+
+# This workflow will be triggered when a comment is created on a pull request or issue.
+on:
+  issue_comment:
+    types: [created]
+
+# We need permissions to update issue comments.
+permissions:
+  issues: write
+
+jobs:
+  add-basics-checklist:
+    # This job will only run if the comment body contains the '/generate-review-checklist' command.
+
+    if: startsWith(github.event.comment.body, '/comment') && contains(fromJSON('["OWNER","MEMBER"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print comment author_association (workflow expression)
+        run: |
+          echo "commenter=${{ github.event.comment.user.login }}"
+          echo "github.event.comment.author_association=${{ github.event.comment.author_association }}"
